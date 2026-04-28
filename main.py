@@ -10,17 +10,24 @@ def main():
     screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
     my_clock = pygame.time.Clock()
     dt = 0
-    player_x_pos = constants.SCREEN_WIDTH / 2
-    player_y_pos = constants.SCREEN_HEIGHT / 2
-    my_player = player.Player(player_x_pos, player_y_pos)
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    player.Player.containers = (updatable, drawable)
+    #player_x_pos = constants.SCREEN_WIDTH / 2
+    #player_y_pos = constants.SCREEN_HEIGHT / 2
+    my_player = player.Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
+
+
+    #gameloop
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        my_player.update(dt)
-        my_player.draw(screen)    
+        updatable.update(dt)
+        for able_to_draw in drawable:
+            able_to_draw.draw(screen)    
         pygame.display.flip()
         dt = my_clock.tick(60)/1000
 
