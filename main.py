@@ -2,21 +2,28 @@ import pygame
 import constants
 from logger import log_state
 import player
+import asteroid
+import asteroidfield
 
 def main():
     print(f"Starting Asteroids with pygame version: { pygame.version.ver}")
     print(f"Screen width: {constants.SCREEN_WIDTH}\nScreen height: {constants.SCREEN_HEIGHT}")
+
     pygame.init()
+
     screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
     my_clock = pygame.time.Clock()
     dt = 0
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
-    player.Player.containers = (updatable, drawable)
-    #player_x_pos = constants.SCREEN_WIDTH / 2
-    #player_y_pos = constants.SCREEN_HEIGHT / 2
-    my_player = player.Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
+    asteroids = pygame.sprite.Group()
 
+    player.Player.containers = (updatable, drawable)
+    asteroid.Asteroid.containers = (asteroids, updatable, drawable)
+    asteroidfield.AsteroidField.containers = (updatable)
+
+    my_player = player.Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
+    asteroid_field_object = asteroidfield.AsteroidField()
 
     #gameloop
     while True:
