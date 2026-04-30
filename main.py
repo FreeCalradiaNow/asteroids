@@ -43,6 +43,11 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for sht in shots:
+                if circleshape.CircleShape.collides_with(ast, sht):
+                    log_event("asteroid_shot")
+                    ast.kill()
+                    sht.kill()
         for able_to_draw in drawable:
             able_to_draw.draw(screen)    
         pygame.display.flip()
