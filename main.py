@@ -46,7 +46,7 @@ def main():
             for sht in shots:
                 if circleshape.CircleShape.collides_with(ast, sht):
                     log_event("asteroid_shot")
-                    ast.kill()
+                    ast.split()
                     sht.kill()
         for able_to_draw in drawable:
             able_to_draw.draw(screen)    
