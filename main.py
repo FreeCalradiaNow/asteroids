@@ -1,9 +1,11 @@
 import pygame
 import constants
-from logger import log_state
+from logger import log_state, log_event
 import player
 import asteroid
 import asteroidfield
+import circleshape
+import sys
 
 def main():
     print(f"Starting Asteroids with pygame version: { pygame.version.ver}")
@@ -33,6 +35,11 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        for ast in asteroids:
+            if circleshape.CircleShape.collides_with(my_player, ast):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         for able_to_draw in drawable:
             able_to_draw.draw(screen)    
         pygame.display.flip()
